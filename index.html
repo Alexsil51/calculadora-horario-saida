@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Horário de Saída</title>
+    <style>
+        /* Tema Padrão: Comandatuba */
+        :root {
+            --cor-principal: #004780; /* Azul escuro */
+            --cor-secundaria: #005A31; /* #1E3558 - #27783aAzul bem escuro */
+            --cor-acento: #B38F5C; /* Dourado/Bege */
+            --cor-fundo-claro: #F3F7FA; /* Cinza azulado muito claro */
+            --cor-texto: #1E3558;
+            --cor-sucesso: #28a745; /* Verde para sucesso */
+            --cor-alerta: #ffc107; /* Amarelo para alerta */
+            --cor-botao-principal: #005A31;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(160deg, var(--cor-fundo-claro) 0%, #e4edf5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--cor-texto);
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border: 1px solid rgba(0, 71, 128, 0.12);
+            border-top: 5px solid var(--cor-principal);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 16px 36px rgba(30, 53, 88, 0.12);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--cor-principal);
+        }
+
+        .subtitle {
+            color: var(--cor-texto);
+            opacity: 0.85;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(179, 143, 92, 0.16);
+            color: var(--cor-texto);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 8px;
+            border: 1px solid var(--cor-acento);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: var(--cor-texto);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding-left: 4px;
+        }
+
+        input[type="time"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(0, 71, 128, 0.22);
+            background: var(--cor-fundo-claro);
+            color: var(--cor-texto);
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input[type="time"]:focus {
+            background: #ffffff;
+            border-color: var(--cor-principal);
+            box-shadow: 0 0 0 3px rgba(0, 71, 128, 0.15);
+        }
+
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.75;
+        }
+
+        input[type="time"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            background: var(--cor-fundo-claro);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1.5px dashed var(--cor-acento);
+            display: none;
+            animation: fadeIn 0.35s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-size: 0.85rem;
+            color: var(--cor-texto);
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .result-time {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--cor-secundaria);
+        }
+
+        .btn-refresh {
+            margin-top: 20px;
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--cor-botao-principal);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 90, 49, 0.22);
+        }
+
+        .btn-refresh:hover {
+            background-color: var(--cor-principal);
+            box-shadow: 0 6px 16px rgba(0, 71, 128, 0.25);
+        }
+
+        .btn-refresh:active {
+            transform: scale(0.98);
+        }
+
+        .btn-refresh:focus-visible {
+            outline: 3px solid rgba(179, 143, 92, 0.6);
+            outline-offset: 2px;
+        }
+
+        .btn-refresh svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        @keyframes spinOnce {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-refresh.spinning svg {
+            animation: spinOnce 0.45s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Horário de Saída</h1>
+        <p class="subtitle">
+            Jornada padrão: 08:00 até 17:48 <br>
+            <span class="badge">Total: 9h48min</span>
+        </p>
+
+        <div class="input-group">
+            <label for="entrada">Horário de Entrada</label>
+            <input type="time" id="entrada" required>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div class="result-title">Horário estimado de saída</div>
+            <div class="result-time" id="saida">--:--</div>
+        </div>
+
+        <button type="button" id="btnRefresh" class="btn-refresh" title="Limpar e verificar outro horário">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <polyline points="21 3 21 9 15 9"/>
+            </svg>
+            Verificar outro horário
+        </button>
+    </div>
+
+    <script>
+        const inputEntrada = document.getElementById('entrada');
+        const resultBox = document.getElementById('resultBox');
+        const txtSaida = document.getElementById('saida');
+        const btnRefresh = document.getElementById('btnRefresh');
+
+        inputEntrada.addEventListener('input', () => {
+            const valor = inputEntrada.value;
+            if (!valor) {
+                resultBox.style.display = 'none';
+                return;
+            }
+
+            // Separar horas e minutos
+            const [horas, minutos] = valor.split(':').map(Number);
+
+            // Converter para minutos e somar a jornada (9h48m = 588 minutos)
+            let totalMinutos = (horas * 60) + minutos + 588;
+
+            // Ajustar se passar de 24h (1440 minutos)
+            if (totalMinutos >= 1440) {
+                totalMinutos -= 1440;
+            }
+
+            // Converter de volta para H e M
+            let hSaida = Math.floor(totalMinutos / 60);
+            let mSaida = totalMinutos % 60;
+
+            // Formatar com zero à esquerda
+            const hFormatada = String(hSaida).padStart(2, '0');
+            const mFormatada = String(mSaida).padStart(2, '0');
+
+            // Exibir resultado
+            txtSaida.textContent = `${hFormatada}:${mFormatada}`;
+            resultBox.style.display = 'block';
+        });
+
+        btnRefresh.addEventListener('click', () => {
+            inputEntrada.value = '';
+            txtSaida.textContent = '--:--';
+            resultBox.style.display = 'none';
+            btnRefresh.classList.remove('spinning');
+            void btnRefresh.offsetWidth;
+            btnRefresh.classList.add('spinning');
+            inputEntrada.focus();
+        });
+    </script>
+</body>
+</html>
