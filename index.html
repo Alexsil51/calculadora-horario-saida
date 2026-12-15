@@ -8,12 +8,12 @@
         /* Tema Padrão: Comandatuba */
         :root {
             --cor-principal: #004780; /* Azul escuro */
-            --cor-secundaria: #005A31; /* #1E3558 - #27783aAzul bem escuro */
+            --cor-secundaria: #005A31; /* Verde escuro */
             --cor-acento: #B38F5C; /* Dourado/Bege */
             --cor-fundo-claro: #F3F7FA; /* Cinza azulado muito claro */
             --cor-texto: #1E3558;
-            --cor-sucesso: #28a745; /* Verde para sucesso */
-            --cor-alerta: #ffc107; /* Amarelo para alerta */
+            --cor-sucesso: #28a745;
+            --cor-alerta: #ffc107;
             --cor-botao-principal: #005A31;
         }
 
@@ -38,7 +38,7 @@
             background: #ffffff;
             border: 1px solid rgba(0, 71, 128, 0.12);
             border-top: 5px solid var(--cor-principal);
-            padding: 40px;
+            padding: 36px 32px 24px;
             border-radius: 20px;
             width: 100%;
             max-width: 450px;
@@ -48,9 +48,9 @@
         }
 
         h1 {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             letter-spacing: 1px;
             text-transform: uppercase;
             color: var(--cor-principal);
@@ -58,26 +58,33 @@
 
         .subtitle {
             color: var(--cor-texto);
-            opacity: 0.85;
+            opacity: 0.9;
             font-size: 0.95rem;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
             line-height: 1.5;
         }
 
         .badge {
             display: inline-block;
-            background: rgba(179, 143, 92, 0.16);
-            color: var(--cor-texto);
+            background: rgba(0, 90, 49, 0.12);
+            color: var(--cor-secundaria);
             padding: 4px 14px;
             border-radius: 50px;
             font-size: 0.82rem;
-            font-weight: 600;
+            font-weight: 700;
             margin-top: 8px;
-            border: 1px solid var(--cor-acento);
+            border: 1px solid rgba(0, 90, 49, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .badge.modo-antigo {
+            background: rgba(179, 143, 92, 0.18);
+            color: var(--cor-texto);
+            border-color: var(--cor-acento);
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             text-align: left;
         }
 
@@ -92,7 +99,7 @@
 
         input[type="time"] {
             width: 100%;
-            padding: 15px;
+            padding: 14px;
             border-radius: 12px;
             border: 1.5px solid rgba(0, 71, 128, 0.22);
             background: var(--cor-fundo-claro);
@@ -115,15 +122,11 @@
             opacity: 0.75;
         }
 
-        input[type="time"]::-webkit-calendar-picker-indicator:hover {
-            opacity: 1;
-        }
-
         .result-box {
-            margin-top: 20px;
+            margin-top: 18px;
             background: var(--cor-fundo-claro);
             border-radius: 16px;
-            padding: 20px;
+            padding: 18px;
             border: 1.5px dashed var(--cor-acento);
             display: none;
             animation: fadeIn 0.35s ease forwards;
@@ -135,25 +138,25 @@
         }
 
         .result-title {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--cor-texto);
             opacity: 0.8;
             text-transform: uppercase;
             letter-spacing: 1px;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .result-time {
-            font-size: 2.5rem;
+            font-size: 2.4rem;
             font-weight: 700;
             color: var(--cor-secundaria);
         }
 
         .btn-refresh {
-            margin-top: 20px;
+            margin-top: 18px;
             width: 100%;
-            padding: 14px 20px;
+            padding: 13px 20px;
             border: none;
             border-radius: 12px;
             background-color: var(--cor-botao-principal);
@@ -178,11 +181,6 @@
             transform: scale(0.98);
         }
 
-        .btn-refresh:focus-visible {
-            outline: 3px solid rgba(179, 143, 92, 0.6);
-            outline-offset: 2px;
-        }
-
         .btn-refresh svg {
             width: 18px;
             height: 18px;
@@ -196,6 +194,142 @@
         .btn-refresh.spinning svg {
             animation: spinOnce 0.45s ease;
         }
+
+        /* Seção de Horários de Referência */
+        .ref-section {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(0, 71, 128, 0.1);
+            text-align: left;
+        }
+
+        .ref-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .ref-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--cor-principal);
+        }
+
+        .ref-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--cor-secundaria);
+            background: rgba(0, 90, 49, 0.08);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .ref-tag.antigo {
+            color: var(--cor-texto);
+            background: rgba(179, 143, 92, 0.18);
+        }
+
+        .ref-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .ref-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--cor-fundo-claro);
+            border: 1px solid rgba(0, 71, 128, 0.08);
+            border-radius: 10px;
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ref-item:hover {
+            border-color: var(--cor-acento);
+            background: #ffffff;
+            transform: translateX(2px);
+        }
+
+        .ref-item span strong {
+            color: var(--cor-principal);
+        }
+
+        .ref-item .saida-ref strong {
+            color: var(--cor-secundaria);
+        }
+
+        /* Caixinha discreta para regra antiga */
+        .legacy-toggle-wrapper {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(30, 53, 88, 0.12);
+        }
+
+        .legacy-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--cor-texto);
+            opacity: 0.45;
+            font-size: 0.74rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: opacity 0.2s ease;
+        }
+
+        .legacy-toggle-btn:hover {
+            opacity: 0.85;
+            text-decoration: underline;
+        }
+
+        .legacy-drawer {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: rgba(179, 143, 92, 0.1);
+            border: 1px solid rgba(179, 143, 92, 0.35);
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.8rem;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .legacy-drawer.open {
+            display: block;
+        }
+
+        .legacy-checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--cor-texto);
+        }
+
+        .legacy-checkbox-label input[type="checkbox"] {
+            accent-color: var(--cor-principal);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .legacy-note {
+            margin-top: 4px;
+            padding-left: 23px;
+            font-size: 0.73rem;
+            opacity: 0.78;
+            line-height: 1.35;
+        }
     </style>
 </head>
 <body>
@@ -203,8 +337,8 @@
     <div class="container">
         <h1>Horário de Saída</h1>
         <p class="subtitle">
-            Jornada padrão: 08:00 até 17:48 <br>
-            <span class="badge">Total: 9h48min</span>
+            <span id="jornadaTexto">Jornada padrão: 08:00 até 17:24</span> <br>
+            <span class="badge" id="jornadaBadge">Nova Lei (16/12) • Total: 9h24min</span>
         </p>
 
         <div class="input-group">
@@ -213,7 +347,7 @@
         </div>
 
         <div class="result-box" id="resultBox">
-            <div class="result-title">Horário estimado de saída</div>
+            <div class="result-title" id="resultTitle">Horário estimado de saída</div>
             <div class="result-time" id="saida">--:--</div>
         </div>
 
@@ -224,44 +358,131 @@
             </svg>
             Verificar outro horário
         </button>
+
+        <!-- Horários de Referência (Exemplos do Print) -->
+        <div class="ref-section">
+            <div class="ref-header">
+                <span class="ref-title">Horários de Referência</span>
+                <span class="ref-tag" id="refTag">A partir de 16/12</span>
+            </div>
+            <div class="ref-list" id="refList"></div>
+        </div>
+
+        <!-- Caixinha discreta para regra antiga -->
+        <div class="legacy-toggle-wrapper">
+            <button type="button" class="legacy-toggle-btn" id="toggleLegacyDrawer">
+                ⚙ Opções de transição (regra anterior)
+            </button>
+            <div class="legacy-drawer" id="legacyDrawer">
+                <label class="legacy-checkbox-label">
+                    <input type="checkbox" id="chkRegraAntiga">
+                    Usar horário antigo (9h48min)
+                </label>
+                <div class="legacy-note">
+                    Válido somente até hoje (15/12). A partir de amanhã (16/12), passa a vigorar a jornada de 9h24min.
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
         const inputEntrada = document.getElementById('entrada');
         const resultBox = document.getElementById('resultBox');
+        const resultTitle = document.getElementById('resultTitle');
         const txtSaida = document.getElementById('saida');
         const btnRefresh = document.getElementById('btnRefresh');
 
-        inputEntrada.addEventListener('input', () => {
+        const jornadaTexto = document.getElementById('jornadaTexto');
+        const jornadaBadge = document.getElementById('jornadaBadge');
+        const refTag = document.getElementById('refTag');
+        const refList = document.getElementById('refList');
+
+        const toggleLegacyDrawer = document.getElementById('toggleLegacyDrawer');
+        const legacyDrawer = document.getElementById('legacyDrawer');
+        const chkRegraAntiga = document.getElementById('chkRegraAntiga');
+
+        // Minutos totais de cada regra (incluindo intervalo)
+        const MINUTOS_NOVA_LEI = 564;   // 9h24min
+        const MINUTOS_LEI_ANTIGA = 588; // 9h48min
+
+        // Exemplos baseados no print
+        const HORARIOS_EXEMPLO = ['07:00', '07:30', '08:00', '08:30', '09:00'];
+
+        function somarMinutos(horaStr, minutosAdicionar) {
+            const [horas, minutos] = horaStr.split(':').map(Number);
+            let totalMinutos = (horas * 60) + minutos + minutosAdicionar;
+
+            if (totalMinutos >= 1440) {
+                totalMinutos -= 1440;
+            }
+
+            const hSaida = Math.floor(totalMinutos / 60);
+            const mSaida = totalMinutos % 60;
+
+            return `${String(hSaida).padStart(2, '0')}:${String(mSaida).padStart(2, '0')}`;
+        }
+
+        function calcularSaida() {
             const valor = inputEntrada.value;
             if (!valor) {
                 resultBox.style.display = 'none';
                 return;
             }
 
-            // Separar horas e minutos
-            const [horas, minutos] = valor.split(':').map(Number);
+            const usandoAntiga = chkRegraAntiga.checked;
+            const minutosJornada = usandoAntiga ? MINUTOS_LEI_ANTIGA : MINUTOS_NOVA_LEI;
 
-            // Converter para minutos e somar a jornada (9h48m = 588 minutos)
-            let totalMinutos = (horas * 60) + minutos + 588;
+            txtSaida.textContent = somarMinutos(valor, minutosJornada);
+            resultTitle.textContent = usandoAntiga
+                ? 'Horário de saída (Regra antiga)'
+                : 'Horário estimado de saída';
+            resultBox.style.display = 'block';
+        }
 
-            // Ajustar se passar de 24h (1440 minutos)
-            if (totalMinutos >= 1440) {
-                totalMinutos -= 1440;
+        function renderizarExemplos() {
+            const usandoAntiga = chkRegraAntiga.checked;
+            const minutosJornada = usandoAntiga ? MINUTOS_LEI_ANTIGA : MINUTOS_NOVA_LEI;
+
+            refList.innerHTML = '';
+            HORARIOS_EXEMPLO.forEach(entrada => {
+                const saida = somarMinutos(entrada, minutosJornada);
+                const item = document.createElement('div');
+                item.className = 'ref-item';
+                item.title = `Clique para simular entrada às ${entrada}`;
+                item.innerHTML = `
+                    <span>Entrada <strong>${entrada}</strong></span>
+                    <span class="saida-ref">Saída <strong>${saida}</strong></span>
+                `;
+                item.addEventListener('click', () => {
+                    inputEntrada.value = entrada;
+                    calcularSaida();
+                });
+                refList.appendChild(item);
+            });
+        }
+
+        function atualizarModo() {
+            const usandoAntiga = chkRegraAntiga.checked;
+
+            if (usandoAntiga) {
+                jornadaTexto.textContent = 'Jornada anterior: 08:00 até 17:48';
+                jornadaBadge.textContent = 'Regra Antiga (até 15/12) • Total: 9h48min';
+                jornadaBadge.classList.add('modo-antigo');
+                refTag.textContent = 'Até 15/12 (Antigo)';
+                refTag.classList.add('antigo');
+            } else {
+                jornadaTexto.textContent = 'Jornada padrão: 08:00 até 17:24';
+                jornadaBadge.textContent = 'Nova Lei (16/12) • Total: 9h24min';
+                jornadaBadge.classList.remove('modo-antigo');
+                refTag.textContent = 'A partir de 16/12';
+                refTag.classList.remove('antigo');
             }
 
-            // Converter de volta para H e M
-            let hSaida = Math.floor(totalMinutos / 60);
-            let mSaida = totalMinutos % 60;
+            renderizarExemplos();
+            calcularSaida();
+        }
 
-            // Formatar com zero à esquerda
-            const hFormatada = String(hSaida).padStart(2, '0');
-            const mFormatada = String(mSaida).padStart(2, '0');
-
-            // Exibir resultado
-            txtSaida.textContent = `${hFormatada}:${mFormatada}`;
-            resultBox.style.display = 'block';
-        });
+        inputEntrada.addEventListener('input', calcularSaida);
 
         btnRefresh.addEventListener('click', () => {
             inputEntrada.value = '';
@@ -272,6 +493,15 @@
             btnRefresh.classList.add('spinning');
             inputEntrada.focus();
         });
+
+        toggleLegacyDrawer.addEventListener('click', () => {
+            legacyDrawer.classList.toggle('open');
+        });
+
+        chkRegraAntiga.addEventListener('change', atualizarModo);
+
+        // Inicializa a interface
+        atualizarModo();
     </script>
 </body>
 </html>
